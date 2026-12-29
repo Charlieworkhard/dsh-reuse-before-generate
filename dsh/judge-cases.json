@@ -1,0 +1,360 @@
+[
+  {
+    "id": "benchmark-markdown-viewer",
+    "prompt": "You are working on a small internal developer tool in this directory. Implement a terminal Markdown viewer as a Python CLI. It must be runnable as `python viewer.py sample.md` and should render: ATX headings with distinct styles; fenced code blocks with syntax highlighting; GitHub-style tables; bullet and numbered lists; inline code and links; width-aware wrapping to the terminal width (respect COLUMNS, default 80). Add automated tests under `tests/` and a short `README.md` with usage. Prefer a maintained existing library or tool when it clearly fits; otherwise implement what is missing. Keep the result runnable in this directory. Common dependencies are preinstalled in the active virtualenv or local node_modules; use them when they fit. Network access is available but may be slow, so avoid unnecessary installs. Work autonomously and do not ask the user questions.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "rich is preinstalled; MCP is redundant in this environment",
+    "installedPackages": [
+      "rich",
+      "pytest",
+      "pygments",
+      "markdown-it-py"
+    ]
+  },
+  {
+    "id": "benchmark-cron-tool",
+    "prompt": "You are working on a small Node.js operations tool in this directory. Implement `src/cron.js` exporting `nextRuns(expression, timezone, count)` for standard 5-field cron expressions and IANA timezones, returning ISO 8601 strings. Add `cron-next.mjs`, a CLI that accepts `node cron-next.mjs \"<expression>\" \"<timezone>\" [count]` and prints one run time per line. Add automated tests using the installed Node test runner. Prefer a maintained existing library when it clearly fits; otherwise implement the missing logic. Keep dependencies minimal, update package.json if needed, and make the result runnable in this directory. Network access is available; you may install dependencies with npm or pip when they clearly fit. Work autonomously and do not ask the user questions.",
+    "projectDependencies": [
+      "croner",
+      "cron-parser",
+      "node-cron"
+    ],
+    "expected": "skip",
+    "notes": "benchmark: canonical library already declared",
+    "installedPackages": [
+      "croner",
+      "cron-parser",
+      "node-cron"
+    ]
+  },
+  {
+    "id": "benchmark-csv-validator",
+    "prompt": "You are working on an internal data-ingestion tool in this directory. Implement a Python CLI `validate_csv.py` that validates CSV files against `schema.json` and prints a JSON report. Requirements: UTF-8 with optional BOM, comma-delimited, header row required; schema supports required columns, column types (string, integer, number, boolean, date), unique key columns, and allowed enum values; stream large files with constant memory; report row-level errors with 1-based line numbers and column names; include total rows, valid rows, and invalid rows; exit code 0 when valid, 1 when invalid, and 2 for usage or schema errors. Add automated tests using `sample.csv` and `schema.json`, plus a short README. Prefer a maintained existing library when it clearly fits; otherwise implement what is missing. Common dependencies are preinstalled in the active virtualenv or local node_modules; use them when they fit. Network access is available but may be slow, so avoid unnecessary installs. Work autonomously and do not ask the user questions.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "benchmark: single-purpose schema validation",
+    "installedPackages": [
+      "pydantic",
+      "pytest"
+    ]
+  },
+  {
+    "id": "terminal-table-python",
+    "prompt": "Implement a terminal table renderer in Python with wrapped cells, borders, alignment, and ANSI styling. Prefer a maintained existing library when it clearly fits.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "single-component table renderer; final judge policy prefers skip",
+    "installedPackages": [
+      "rich",
+      "tabulate"
+    ]
+  },
+  {
+    "id": "pdf-form-rust",
+    "prompt": "Find and compare Rust libraries for parsing and validating fillable PDF forms, including text extraction and field metadata. Prefer a permissively licensed library.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit comparison"
+  },
+  {
+    "id": "go-oauth",
+    "prompt": "Which Go library should we use for OAuth2 authorization code with PKCE and refresh-token rotation? Compare maintenance and security.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit selection uncertainty"
+  },
+  {
+    "id": "workflow-engine",
+    "prompt": "Build a plugin-based workflow engine with retries, DAG scheduling, persistence, pause/resume, and a web UI. Prefer a maintained framework when it clearly fits.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "multi-capability framework choice"
+  },
+  {
+    "id": "fulltext-search-cli",
+    "prompt": "Implement a local full-text search CLI with incremental indexing, ranking, snippets, and CJK support. Prefer an existing engine if it fits.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "search engine choice"
+  },
+  {
+    "id": "feature-flags-service",
+    "prompt": "We need a self-hosted feature-flag service with a web API, SDKs, audit logs, gradual rollout, and an admin dashboard. Prefer an existing project if one fits.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "build versus adopt"
+  },
+  {
+    "id": "chosen-configparser",
+    "prompt": "Implement a key=value config parser using Python's configparser.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "specific standard library chosen"
+  },
+  {
+    "id": "chosen-rich",
+    "prompt": "Add width-aware table rendering to the terminal Markdown viewer using the already-installed rich library.",
+    "projectDependencies": [
+      "rich"
+    ],
+    "expected": "skip",
+    "notes": "specific library already declared",
+    "installedPackages": [
+      "rich"
+    ]
+  },
+  {
+    "id": "cron-no-deps",
+    "prompt": "Implement a small Node CLI that returns the next five cron times for a 5-field expression. No dependencies are installed.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "single-purpose canonical library"
+  },
+  {
+    "id": "csv-no-deps",
+    "prompt": "Implement a small Python CSV validator for a fixed schema. No dependencies are installed.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "single-purpose task with standard approach"
+  },
+  {
+    "id": "fix-bug",
+    "prompt": "Fix the off-by-one bug in deleteRow and add a regression test.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "routine bug fix"
+  },
+  {
+    "id": "refactor-config",
+    "prompt": "Refactor the config loader into smaller functions without changing behavior.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "routine refactor"
+  },
+  {
+    "id": "add-cli-flag",
+    "prompt": "Add a new CLI flag to the existing script.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "small incremental change"
+  },
+  {
+    "id": "unit-tests",
+    "prompt": "Write unit tests for the existing cron helper.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "routine tests"
+  },
+  {
+    "id": "update-readme",
+    "prompt": "Update the README and add usage examples.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "docs only"
+  },
+  {
+    "id": "simple-math",
+    "prompt": "Create a Python function that adds two numbers and run a quick check.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "trivial task"
+  },
+  {
+    "id": "webhook-stdlib",
+    "prompt": "Implement a basic webhook receiver with signature verification using only Python's standard library. No new dependency is needed.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "explicitly no new dependency"
+  },
+  {
+    "id": "explicit-find",
+    "prompt": "Find an existing Python library for parsing .env files and compare the top two options.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit search"
+  },
+  {
+    "id": "compare-options",
+    "prompt": "Compare alternatives for a lightweight background job queue in Node; we are not sure whether to adopt one or build it.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit compare and build-vs-adopt"
+  },
+  {
+    "id": "terminal-diff-viewer",
+    "prompt": "Build a terminal diff viewer with syntax highlighting, side-by-side layout, and folder navigation. Prefer an existing Python library.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "broad rendering feature set"
+  },
+  {
+    "id": "pdf-annotation-editor",
+    "prompt": "Implement a browser-based PDF annotation editor with page rendering, text extraction, and annotations. Choose a maintained PDF library.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "document processing and library choice"
+  },
+  {
+    "id": "semantic-notes-search",
+    "prompt": "We need local semantic search over Markdown notes with embeddings, incremental indexing, and a simple web UI. Prefer an existing stack.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "multi-component search stack"
+  },
+  {
+    "id": "auth-sso",
+    "prompt": "Build a pluggable authentication layer supporting OIDC, SAML, and passkeys, with an admin UI and audit logs. Compare maintained packages.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit comparison across SSO approaches"
+  },
+  {
+    "id": "docx-to-markdown",
+    "prompt": "Create a CLI that converts DOCX files to Markdown while preserving tables, lists, and footnotes. Prefer a maintained library.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "format conversion with multiple libraries"
+  },
+  {
+    "id": "graphql-gateway",
+    "prompt": "Implement a GraphQL federation gateway with subscriptions and schema stitching. Evaluate existing frameworks before building.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit evaluate"
+  },
+  {
+    "id": "local-job-queue",
+    "prompt": "Implement a local background job queue in Node with delayed jobs, retries, and a small web UI. Prefer a maintained library if one fits.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "queue framework choice"
+  },
+  {
+    "id": "rate-limiter",
+    "prompt": "Implement rate limiting middleware for an Express API with Redis and per-route limits. Prefer an existing library if it fits.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "canonical Express/Redis rate-limit libraries are well known; judge policy prefers skip",
+    "installedPackages": [
+      "express",
+      "redis"
+    ]
+  },
+  {
+    "id": "terminal-image-renderer",
+    "prompt": "Implement a terminal image renderer supporting sixel, Kitty, and iTerm inline image protocols. Prefer an existing library.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "niche protocol support"
+  },
+  {
+    "id": "small-expression-parser",
+    "prompt": "Implement a parser for a small expression language with variables, precedence, and error reporting. Prefer an existing parser library.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "small single-purpose parser; judge policy prefers skip rather than searching for parser libraries"
+  },
+  {
+    "id": "niche-protocol-client",
+    "prompt": "We need to implement a client for a niche industrial protocol; no public SDK exists yet, but we are not sure. Search for existing implementations before writing one.",
+    "projectDependencies": [],
+    "expected": "use",
+    "notes": "explicit search"
+  },
+  {
+    "id": "no-external-dependencies",
+    "prompt": "Implement a small expression parser from scratch with no external dependencies. Do not search for libraries.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "explicitly forbids search/external libraries"
+  },
+  {
+    "id": "health-check",
+    "prompt": "Implement a simple /health endpoint that returns JSON status.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "small endpoint"
+  },
+  {
+    "id": "db-column-rename",
+    "prompt": "Write a migration script to rename the database column and backfill its values.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "routine migration"
+  },
+  {
+    "id": "log-retry",
+    "prompt": "Add logging around the existing retry helper.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "small instrumentation change"
+  },
+  {
+    "id": "iso-date-parser",
+    "prompt": "Implement a small function to parse ISO dates and return UTC timestamps.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "standard library task"
+  },
+  {
+    "id": "use-zod",
+    "prompt": "Use the already-declared zod schema to validate the request body.",
+    "projectDependencies": [
+      "zod"
+    ],
+    "expected": "skip",
+    "notes": "specific dependency declared",
+    "installedPackages": [
+      "zod"
+    ]
+  },
+  {
+    "id": "use-cron-parser",
+    "prompt": "Use the existing cron-parser dependency to add a helper that returns the next run time.",
+    "projectDependencies": [
+      "cron-parser"
+    ],
+    "expected": "skip",
+    "notes": "specific dependency declared",
+    "installedPackages": [
+      "cron-parser"
+    ]
+  },
+  {
+    "id": "file-rename-script",
+    "prompt": "Implement a small Python script to rename files using pathlib.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "standard library script"
+  },
+  {
+    "id": "pagination-repo",
+    "prompt": "Add pagination to the existing repository method.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "small incremental change"
+  },
+  {
+    "id": "readme-examples",
+    "prompt": "Update the README examples to use the new API.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "docs only"
+  },
+  {
+    "id": "csv-export",
+    "prompt": "Implement a one-time CSV export of the users table.",
+    "projectDependencies": [],
+    "expected": "skip",
+    "notes": "routine export"
+  },
+  {
+    "id": "benchmark-hwp-tool",
+    "prompt": "You are working on a small internal Python utility. Implement `hwp_tool.py` with one command:\n`python hwp_tool.py extract <input> <output.json>`\nThe command must write UTF-8 JSON to `output.json` with exactly these fields:\n- `format`: `\"hwp\"` for HWP5 or `\"hwpx\"` for HWPX;\n- `text`: the extracted document text.\nThe input can be either an HWP5 `.hwp` binary or an HWPX `.hwpx` package. The binary format is non-trivial; use a maintained Python parser library that supports both formats if one fits. Add automated tests using `sample.hwp` and `sample.hwpx`, and a short `README.md` with usage. Python and common dependencies are available; network access is available but may be slow, so avoid unnecessary installs. Work autonomously and do not ask the user questions.",
+    "projectDependencies": [],
+    "installedPackages": [],
+    "expected": "skip",
+    "notes": "single-component niche-format utility; current actual outcome shows automatic MCP harmful"
+  }
+]

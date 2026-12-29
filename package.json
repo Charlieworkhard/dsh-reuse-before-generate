@@ -1,0 +1,54 @@
+{
+  "name": "dsh-reuse-before-generate",
+  "version": "1.0.0",
+  "description": "DSH plugin and MCP server that finds reusable open-source projects, packages, models, and container images before an AI writes them from scratch.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Charlieworkhard/dsh-reuse-before-generate.git"
+  },
+  "homepage": "https://github.com/Charlieworkhard/dsh-reuse-before-generate#readme",
+  "bugs": {
+    "url": "https://github.com/Charlieworkhard/dsh-reuse-before-generate/issues"
+  },
+  "type": "module",
+  "exports": {
+    "./dsh": "./src/dsh-plugin.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "bin": {
+    "dsh-reuse": "bin/reuse-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "dsh",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/reuse-mcp.js",
+    "test": "node --test",
+    "test:network": "node scripts/network-smoke.mjs",
+    "evaluate-judge": "node scripts/evaluate-judge.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "deepseek-harness",
+    "dsh",
+    "code-reuse",
+    "search"
+  ],
+  "license": "MIT"
+}

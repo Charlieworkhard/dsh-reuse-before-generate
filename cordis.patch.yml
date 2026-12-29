@@ -1,0 +1,31 @@
+# DSH bundle layer for dsh-reuse-before-generate.
+#
+# When this package is installed with `dsh plugin add`, DSH applies this patch,
+# starts the bundled stdio MCP server through the official MCP client, and
+# installs the host-side router that hides the tools for routine tasks.
+# The server path is resolved from the installing profile's node_modules.
+- insert:
+    - id: mcp-reuse
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: reuse
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - "node_modules/dsh-reuse-before-generate/bin/reuse-mcp.js"
+        cwd: !!js "ctx.get('profileContext')?.dir ?? process.env.DSH_PROFILE_DIR"
+        env:
+          ELECTRON_RUN_AS_NODE: "1"
+          REUSE_MCP_TIMEOUT_MS: "15000"
+          REUSE_MCP_DEADLINE_MS: "45000"
+          REUSE_MCP_CONCURRENCY: "6"
+          REUSE_MCP_MAX_RESULTS: "3"
+          REUSE_MCP_MAX_TOTAL_RESULTS: "8"
+        toolCallTimeoutMs: 60000
+        failOnStartupError: false
+    - id: reuse-gate
+      name: "dsh-reuse-before-generate/dsh"
+      config:
+        serverName: reuse
+        mode: enforce
+        autoUse: explicit
